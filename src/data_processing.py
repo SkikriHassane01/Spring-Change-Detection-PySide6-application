@@ -21,11 +21,12 @@ def clean_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     for col in df.columns:
         s = df[col]
-        # normalize checkbox columns (all 'X' → 1, else 0)
-        if s.dropna().astype(str).str.upper().isin({'X'}).all():
-            df[col] = s.astype(str).str.upper().eq('X').astype(int)
+        non_null = s.dropna()
+        # normalize checkbox columns (non-empty and all 'X' → 1, else 0)
+        if not non_null.empty and non_null.astype(str).str.strip().str.upper().isin({'X'}).all():
+            df[col] = s.astype(str).str.strip().str.upper().eq('X').astype(int)
         # strip whitespace & lowercase text
-        elif pd.api.types.is_object_dtype(s):
+        elif pd.api.types.is_object_dtype(s) or pd.api.types.is_string_dtype(s):
             df[col] = s.fillna('').astype(str).str.strip().str.lower()
         # fill other missing values with 0
         else:
@@ -73,12 +74,14 @@ def generate_results_df(
     new = clean_dataframe(new)
     
     #__TODO: Choose composite-key columns___________________________________
-    if pta_type == "VP":
-        keys = VP_COLUMNS_KEY
-    else:
-        keys = VU_COLUMNS_KEY
-        
-    keys = [k for k in keys if k in old.columns and k in new.columns]
+    expected_keys = VP_COLUMNS_KEY if pta_type == "VP" else VU_COLUMNS_KEY
+    keys = [k for k in expected_keys if k in old.columns and k in new.columns]
+
+    if not keys:
+        raise ValueError(
+            f"No matching composite key columns found for PTA type '{pta_type}'. "
+            f"Expected at least one of: {', '.join(expected_keys)}."
+        )
     
     #__TODO: sequence duplicates for identical composite keys_________________
     old['__seq'] = old.groupby(keys).cumcount()

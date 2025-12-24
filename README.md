@@ -1,57 +1,143 @@
-# Spring Change Detection
+<div align="center">
 
+# Spring Change Detection Application
 
-## Application Workflow
+**Automated Automotive Suspension Spring Change Detection & Fleet Mass Analytics for PTA Excel Workflows (VP & VU)**
 
-### 1. Upload PTA Files
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.47-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Pandas](https://img.shields.io/badge/Pandas-2.3-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Plotly](https://img.shields.io/badge/Plotly-6.2-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)](https://plotly.com/)
+[![License](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
 
-Upload the old and new PTA Excel files for comparison.
-![Upload PTA Files](images/1_uploads.png)
+</div>
 
-### 2. Data Analysis & Visualization
+---
 
-The application performs statistical analysis and visualizes key metrics.
-![Data Analysis & Visualization](images/2_analysis.png)
+## Live Demo
 
-### 3. Results Dashboard
+<div align="center">
+  <img src="assets/demo.gif" alt="Spring Change Detection Interactive Demo" width="800" />
+</div>
 
-View detected spring changes, highlighted new cars, and download results.
-![Results Dashboard](images/3_results.png)
+---
 
+## Problem Statement
 
-## Video Guid
+Automotive chassis engineering teams routinely compare successive **PTA (Plan Technique d'Application)** Excel workbooks across **VP (Passenger Vehicles)** and **VU (Utility Vehicles)** configurations to audit suspension spring reference changes and reference suspended mass shifts.
 
-Watch the introductory video for a quick overview of the application:
-<video src="video/intro.mp4" controls width="600"></video>
+Manual spreadsheet comparison across hundreds of vehicle trims, duplicate composite keys, multi-sheet workbooks, and embedded engineering charts is slow and error-prone. **Spring Change Detection** automates the entire comparison pipeline—validating Excel inputs, matching vehicle configurations deterministically, highlighting every new vehicle and spring reference change, visualizing fleet mass deltas, and exporting a color-coded workbook that preserves all original sheets and embedded charts.
 
+---
 
-## Goal
+## System Architecture
 
-the goal of this project is to compare two PTA excel files (old, new) to detect vehicle spring changes
-based on reference column
+```mermaid
+flowchart LR
+    A["Old & New PTA Excel (.xlsx/.xls)"] --> B["FileHandler Validation"]
+    B --> C["Data Cleaning & Normalization"]
+    C --> D["Composite Key Sequencing (VP / VU)"]
+    D --> E["Full Outer Merge & Diff Engine"]
+    E --> F["Interactive KPI & Plotly Analytics"]
+    E --> G["Color-Coded Multi-Tab Results UI"]
+    E --> H["OpenPyXL Styled Report Export"]
+```
 
-we have two main types of pta files
+---
 
-- VU
-- PU
+## Key Features
 
-first the user need to choose between the two {VU, PU},then the user need to upload both new and old pta file successfully
+- **Dual Vehicle Mode Support (`VP` & `VU`)**: Automatically selects composite configuration key columns (`Moteur`, `Boite`, `Niveau`, chassis options) based on PTA category.
+- **Deterministic Duplicate Handling**: Sequences identical configuration keys (`__seq`) prior to full outer merging so repeated trims align accurately without Cartesian inflation.
+- **Automated Change Classification**: Labels every vehicle configuration as `New`, `Spring Changed`, or `Unchanged` with exact Excel row traceability (`Cell ID Old` / `Cell ID New`).
+- **Interactive Fleet Analytics**: Real-time KPI cards (total vehicles, change ratio, net fleet mass delta in kg) paired with Plotly distribution charts.
+- **Multi-Sheet & Embedded Chart Viewer**: Inspects all workbook tabs alongside embedded Excel charts (including *Assiette Théorique* graphs) directly in the browser.
+- **Format-Preserving Excel Export**: Generates a downloadable `.xlsx` report preserving all original sheets while applying conditional row highlighting (`#FF5733` for New vehicles, `#B4C6E7` for Spring Changes).
 
-Before any preprocessing steps we will merge the two pta file after converting them into dataframes, based on the id_columns, the id_columns are the columns that identify the id of any cars in the dataframe and based on them be will compare between the cars an the old and the new pta files, so the results are the following
+---
 
-- Displaying both the old and new pta file
-- statistical analysis: Display key metrics and summary statistics
-- Data Visualization
-- Change Detection (Spring changes or not) based on the reference column
-- highlight the new cars
-- Results Dashboard
-- Download the results in a well formatted excel file
+## Tech Stack
 
-## libraries
+| Layer | Technology | Role |
+| :--- | :--- | :--- |
+| **Web UI** | Streamlit 1.47 | 3-step guided workflow, tabbed sheet explorer, live file uploads |
+| **Data Engine** | Pandas 2.3, NumPy | DataFrame normalization, composite-key merging, mass/reference diffing |
+| **Excel I/O** | OpenPyXL 3.1 | Multi-sheet parsing, embedded chart extraction, color-coded `.xlsx` export |
+| **Visualization** | Plotly 6.2 | Interactive pie & bar charts for mass status and change breakdown |
 
-we use the following libraries:
+---
 
-- pandas : for data preprocessing and excel handling
-- streamlit : making easy to create and deploy a custome web application specially for machine learning and data science application
-- streamlit-lottie: for adding some animations.
-- plotly: for data visualization
+## Application Screenshots
+
+| 1. Upload & Validation | 2. Analysis & Visualization | 3. Highlighted Results & Export |
+| :---: | :---: | :---: |
+| ![Upload PTA Files](images/1_uploads.png) | ![Data Analysis](images/2_analysis.png) | ![Results Dashboard](images/3_results.png) |
+
+---
+
+## Quick Start
+
+### Prerequisites
+
+- Python `3.11+`
+- `pip` or `poetry`
+
+### Installation & Run
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/SkikriHassane01/Spring-Change-Detection-Application.git
+cd Spring-Change-Detection-Application
+
+# 2. Create and activate a virtual environment
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Launch the Streamlit application
+streamlit run src/app.py
+```
+
+Open `http://localhost:8501` in your browser, select **VP** or **VU**, upload your old and new PTA Excel files (containing a `PTA` worksheet), inspect the analytics, and export the highlighted Excel report.
+
+---
+
+## Project Structure
+
+```text
+Spring-Change-Detection-Application/
+├── assets/
+│   └── demo.gif                  # Animated showcase loop
+├── images/                       # Workflow screenshots
+├── notebook/
+│   └── Tests.ipynb               # Exploratory data & merge validation notebook
+├── src/
+│   ├── app.py                    # Main Streamlit application entry point
+│   ├── config.py                 # Page settings, PTA schemas, VP/VU key definitions
+│   ├── data_processing.py        # Normalization, composite-key merge & classification
+│   ├── file_handler.py           # Excel validation & OpenPyXL highlighted export
+│   ├── icon_processing.py        # Multi-size .ico asset builder
+│   ├── ui/
+│   │   ├── sidebar.py            # Step-by-step workflow navigation
+│   │   ├── uploads.py            # Dual PTA Excel uploader & preview
+│   │   ├── analysis.py           # KPI overview & Plotly charts
+│   │   ├── results.py            # Tabbed sheet viewer, embedded charts & download
+│   │   └── styles.py             # Shared UI color & style constants
+│   └── utils/
+│       ├── session_state.py      # Centralized Streamlit session state manager
+│       └── load_lottie.py        # Cached Lottie JSON loader
+├── pyproject.toml
+├── requirements.txt
+└── LICENSE
+```
+
+---
+
+## Author
+
+**Skikri Hassane** — AI & Data Science Engineer
+
+[![GitHub](https://img.shields.io/badge/GitHub-SkikriHassane01-181717?style=flat-square&logo=github)](https://github.com/SkikriHassane01)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Hassane_Skikri-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/hassane-skikri/)

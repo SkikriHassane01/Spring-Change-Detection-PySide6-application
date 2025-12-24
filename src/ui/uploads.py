@@ -29,29 +29,28 @@ def _render_old_file():
         if old_file:
             _process_upload_file(old_file, "old", "input_excel_old")
 
-@staticmethod 
-def _render_new_file():
-    st.subheader("New PTA file")
+def _render_new_file() -> None:
+    st.subheader("New PTA file:")
     new_file = st.file_uploader(
-        label = "Upload excel file only",
-        type = UPLOAD_CONFIG['allowed_extension'],
-        key = "new_file"
-        )
+        label="Upload excel file only",
+        type=UPLOAD_CONFIG['allowed_extension'],
+        key="new_file"
+    )
     if new_file:
         _process_upload_file(new_file, "new", "input_excel_new")
 
-@staticmethod
-def _process_upload_file(file, type_file, session_key):
+
+def _process_upload_file(file, type_file: str, session_key: str) -> None:
     """
     - validate the excel file uploaded by the user 
     - if the excel is valid displaying the df and add the df to the session key
-    - else display a commnet error returned from validate_excel_file
+    - else display a comment error returned from validate_excel_file
     """
     try:
         is_valid, comment, df = FileHandler.validate_excel_file(file, type_file)
         
         if is_valid: 
-            st.success(f"✅ {type_file.title()} file uploaded seccussfully")
+            st.success(f"✅ {type_file.title()} file uploaded successfully")
             
             #add the df to the session state
             st.session_state[session_key] = df

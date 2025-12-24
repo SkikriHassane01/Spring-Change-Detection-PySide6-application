@@ -1,7 +1,7 @@
 import streamlit as st
 
 from config import PAGE_TITLE, PAGE_ICON, PAGE_LAYOUT, INITIAL_SIDEBAR_STATE
-from ui.sidebar import render_sidebare
+from ui.sidebar import render_sidebar
 from ui.uploads import render_upload_section
 from ui.analysis import render_analysis
 from ui.results import Result
@@ -151,7 +151,7 @@ def main():
         render_hero_section()
     
     # Render sidebar with workflow
-    render_sidebare()
+    render_sidebar()
     
     old_df = st.session_state.get('input_excel_old')
     new_df = st.session_state.get('input_excel_new')

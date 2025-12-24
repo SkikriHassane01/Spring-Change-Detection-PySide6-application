@@ -1,7 +1,7 @@
 [project]
 name = "spring-change-detection"
 version = "0.1.0"
-description = ""
+description = "Interactive Streamlit application for automated vehicle suspension spring change detection across automotive PTA Excel files (VP & VU)."
 authors = [
     {name = "HASSANE SKIKRI",email = "hassaneskikri@gmail.com"}
 ]

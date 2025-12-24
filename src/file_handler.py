@@ -93,7 +93,11 @@ class FileHandler:
         """
         # Get the original uploaded file - use the correct session state key
         uploaded_file = st.session_state.get('new_file_object')
-        results_df = st.session_state.get('results')
+        results_df = (
+            results
+            if results is not None and not results.empty
+            else st.session_state.get('results')
+        )
         
         if uploaded_file is None or results_df is None:
             raise ValueError("Both 'results' and 'original file' are required.")

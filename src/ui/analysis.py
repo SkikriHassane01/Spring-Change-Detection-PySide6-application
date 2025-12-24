@@ -36,8 +36,9 @@ def render_overview(result_df: pd.DataFrame) -> None:
     with col4:
         st.metric("✅ Unchanged Cars", total_unchanged)
     with col5:
+        fleet_mass_pct = (fleet_mass_change / fleet_mass_total) * 100 if fleet_mass_total != 0 else 0.0
         st.metric("⚖️ Fleet Mass Change", f"{fleet_mass_change:.2f} kg",
-                  delta=f"{(fleet_mass_change / fleet_mass_total) * 100:.2f} %")
+                  delta=f"{fleet_mass_pct:.2f} %")
 
 
 def render_mass_distribution(result_df: pd.DataFrame) -> None:

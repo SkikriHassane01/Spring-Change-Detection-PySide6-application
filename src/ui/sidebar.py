@@ -1,7 +1,8 @@
 import streamlit as st
-import streamlit.components.v1 as com
 
-def render_sidebare():
+
+def render_sidebar() -> None:
+    """Render the workflow navigation sidebar and project information."""
     with st.sidebar:
         #TODO: Workflow navigation
         current_step = st.session_state.get("current_step","upload")
@@ -80,12 +81,19 @@ def render_sidebare():
                         """)
 
 
-def is_step_completed(step_key):
+# Backward-compatible alias for legacy imports
+render_sidebare = render_sidebar
+
+
+def is_step_completed(step_key: str) -> bool:
     """Check if a workflow step is completed"""
-    if step_key == 'upload':    
-        return  st.session_state["input_excel_old"] is not None and st.session_state["input_excel_new"] is not None
+    if step_key == 'upload':
+        return (
+            st.session_state.get("input_excel_old") is not None
+            and st.session_state.get("input_excel_new") is not None
+        )
     elif step_key == 'analysis':
-        return st.session_state.get('analysis_completed', False)
+        return bool(st.session_state.get('analysis_completed', False))
     elif step_key == 'results':
-        return st.session_state.get('analysis_completed', False)
+        return bool(st.session_state.get('analysis_completed', False))
     return False
