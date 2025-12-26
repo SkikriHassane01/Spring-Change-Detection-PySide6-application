@@ -23,7 +23,9 @@ This repository unifies **both versions** of the Spring Change Detection tool:
 - **[`v2-pyside6/`](v2-pyside6/)** — Second version: standalone **PySide6** desktop application with sidebar workflow navigation, unique motors analysis, onboarding video, and PyInstaller `.exe` packaging.
 
 <div align="center">
-  <img src="v1-streamlit/assets/demo.gif" alt="Spring Change Detection v1 Streamlit Demo" width="800" />
+  <img src="assets/project-preview.gif" alt="Spring Change Detection — v1 Streamlit to v2 PySide6 Demo" width="800" />
+  <br />
+  <sub><a href="assets/project-demo.mp4">▶ Watch Full HD Demo (1280×720 MP4, 19s)</a></sub>
 </div>
 
 ---
@@ -68,13 +70,17 @@ python main.py
 
 ```text
 Spring-Change-Detection-PySide6-application/
-├── v1-streamlit/          # Version 1 — Streamlit web application (full history preserved)
+├── assets/
+│   ├── project-demo.mp4       # Full HD showcase video (v1 -> v2 migration, 19s)
+│   └── project-preview.gif    # Animated README preview loop
+├── v1-streamlit/              # Version 1 — Streamlit web application (full history preserved)
 │   ├── assets/demo.gif
 │   ├── images/
 │   ├── notebook/Tests.ipynb
 │   ├── src/
 │   └── README.md
-├── v2-pyside6/            # Version 2 — PySide6 desktop application (full history preserved)
+├── v2-pyside6/                # Version 2 — PySide6 desktop application (full history preserved)
+│   ├── assets/demo.gif        # Animated v2 desktop workflow preview
 │   ├── gui/
 │   ├── images/
 │   ├── resources/
